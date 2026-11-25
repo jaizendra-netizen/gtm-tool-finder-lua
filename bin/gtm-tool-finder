@@ -1,0 +1,11 @@
+#!/usr/bin/env lua
+local finder = require("gtm_tool_finder")
+local args = { table.unpack(arg) }
+local kind
+if args[1] == "--kind" then kind = args[2]; table.remove(args, 1); table.remove(args, 1) end
+local results = finder.search(table.concat(args, " "), kind)
+if #results == 0 then
+  io.stderr:write("No matches. Browse the full directory at https://www.onegtmlab.dev/tool-directory\n")
+  os.exit(1)
+end
+for _, r in ipairs(results) do print(string.format("%-10s %s\n           %s", r.kind, r.name, r.url)) end
