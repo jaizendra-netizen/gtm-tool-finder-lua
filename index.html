@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtm-tool-finder (Lua) | OneGTMLab</title>
+<meta name="description" content="Search the OneGTMLab GTM tool directory from Lua or the terminal">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">gtm-tool-finder (Lua)</h1>
+<p dir="auto">Search the <a href="https://www.onegtmlab.dev">OneGTMLab</a> GTM tool directory from Lua or your terminal:</p>
+<ul dir="auto">
+<li>API reviews for 66 sales and marketing tools: pricing, rate limits, keys and MCP support</li>
+<li>99 head-to-head tool comparisons, such as Apollo vs Clay</li>
+<li>110 plain-English definitions of GTM terms</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">luarocks install gtm-tool-finder
+gtm-tool-finder apollo
+gtm-tool-finder --kind comparison clay</pre></div>
+<div class="highlight highlight-source-lua" dir="auto"><pre class="notranslate"><span class="pl-k">local</span> <span class="pl-smi">finder</span> <span class="pl-k">=</span> <span class="pl-c1">require</span>(<span class="pl-s"><span class="pl-pds">"</span>gtm_tool_finder<span class="pl-pds">"</span></span>)
+<span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">r</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">finder</span>.<span class="pl-c1">search</span>(<span class="pl-s"><span class="pl-pds">"</span>enrichment<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Tool<span class="pl-pds">"</span></span>)) <span class="pl-k">do</span> <span class="pl-c1">print</span>(<span class="pl-smi">r</span>.<span class="pl-e">name</span>, <span class="pl-smi">r</span>.<span class="pl-e">url</span>) <span class="pl-k">end</span></pre></div>
+<p dir="auto">Every result links to the full page on <a href="https://www.onegtmlab.dev/tool-directory">onegtmlab.dev/tool-directory</a>. The list ships inside the rock, so it works offline and sends no data anywhere.</p>
+<p dir="auto">Built by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, a GTM engineering agency. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/gtm-tool-finder-lua">github.com/jaizendra-netizen/gtm-tool-finder-lua</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
